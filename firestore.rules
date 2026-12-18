@@ -1,24 +1,67 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    function signedIn() { return request.auth != null; }
+    function signedIn() {
+      return request.auth != null;
+    }
     function isAdmin() {
       return signedIn() &&
+        exists(/databases/$(database)/documents/usuarios/$(request.auth.uid)) &&
         get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.rol == 'admin';
     }
-    match /usuarios/{uid} {
-      allow read: if signedIn() && request.auth.uid == uid;
-      allow write: if false;
+    function ownPlayerId() {
+      return signedIn() &&
+        exists(/databases/$(database)/documents/jugadoresAuth/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/jugadoresAuth/$(request.auth.uid)).data.playerId == request.resource.data.playerId &&
+        get(/databases/$(database)/documents/jugadoresAuth/$(request.auth.uid)).data.name == request.resource.data.name;
     }
+    function validPublishedResponse() {
+      let state = get(/databases/$(database)/documents/app/estado).data;
+      return (request.resource.data.type == 'training' &&
+          state.training.publicationId == request.resource.data.publicationId &&
+          state.training.players.hasAny([request.resource.data.playerId])) ||
+        (request.resource.data.type == 'call' &&
+          state.call.publicationId == request.resource.data.publicationId &&
+          state.call.players.hasAny([request.resource.data.playerId]));
+    }
+
+    match /usuarios/{uid} {
+      allow get: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow list: if isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /jugadoresAuth/{uid} {
+      allow get: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow list: if isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
     match /app/estado {
       allow read: if signedIn();
       allow create, update, delete: if isAdmin();
     }
+
+    // Se conserva el documento antiguo para consulta administrativa, sin escrituras públicas.
     match /app/respuestas {
-      allow read: if signedIn();
-      allow create, update: if signedIn() &&
-        request.resource.data.keys().hasOnly(['training', 'call']);
-      allow delete: if false;
+      allow read, write: if isAdmin();
+    }
+
+    match /respuestas/{responseId} {
+      allow get: if signedIn() && (isAdmin() || resource.data.uid == request.auth.uid);
+      allow list: if isAdmin();
+      allow create: if signedIn() &&
+        request.resource.data.keys().hasOnly(['uid','playerId','name','type','publicationId','value','createdAt']) &&
+        request.resource.data.uid == request.auth.uid &&
+        request.resource.data.value in ['si','no'] &&
+        request.resource.data.type in ['training','call'] &&
+        responseId == request.resource.data.type + '_' + request.resource.data.publicationId + '_' + request.auth.uid &&
+        ownPlayerId() && validPublishedResponse();
+      allow update, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
     }
   }
 }
