@@ -38,7 +38,7 @@ button{font:inherit}
 .check{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:10px;padding:9px;font-size:14px}
 .check input{width:18px;height:18px;min-height:0;accent-color:var(--blue)}
 .published{border-left:4px solid var(--yellow);padding:13px;border-radius:10px;background:#fffdf3;margin-top:10px}
-.published h4{margin:0 0 6px;color:var(--deep)}.published p{margin:4px 0;font-size:14px}
+.published h4{margin:0 0 6px;color:var(--deep)}.published p{margin:4px 0;font-size:14px}\n.attendance-list{display:grid;gap:8px;margin-top:10px}.attendance-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}.attendance-name{font-weight:650;font-size:14px}.choices{display:flex;gap:12px;flex-shrink:0}.choice{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:700}.choice input{width:18px;height:18px;min-height:0;accent-color:var(--blue)}
 .small{font-size:12px;color:var(--muted)}
 .section{display:none}.section.active{display:block}
 footer{text-align:center;color:#8a94a6;font-size:11px;padding:15px}
@@ -142,18 +142,44 @@ function recordHTML(item,type){
  const names=playerNames(item.players);
  return `<div class="published"><h4>${type}</h4><p><b>Fecha:</b> ${esc(dateText(item.date))}</p><p><b>Hora:</b> ${esc(item.time||'Sin indicar')}</p><p><b>Lugar:</b> ${esc(item.place||'Sin indicar')}</p><p><b>${type==='Convocatoria'?'Convocados':'Jugadores seleccionados'}:</b></p>${names.length?'<ul>'+names.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>':'<p>No se han seleccionado jugadores.</p>'}</div>`;
 }
+function benjaminesRecordHTML(item,type,key){
+ if(!item)return '<div class="empty">No hay ninguna publicación.</div>';
+ const names=playerNames(item.players);
+ const responses=item.responses||{};
+ const rows=names.map(name=>{
+  const id=item.players.find(pid=>players.find(p=>p.id===pid&&p.name===name));
+  const answer=id?responses[id]||'':'';
+  const group='reply-'+key+'-'+id;
+  return `<div class="attendance-row"><span class="attendance-name">${esc(name)}</span><div class="choices">
+   <label class="choice"><input type="radio" name="${esc(group)}" value="si" data-reply="${esc(key)}" data-player="${esc(id)}" ${answer==='si'?'checked':''}> Sí</label>
+   <label class="choice"><input type="radio" name="${esc(group)}" value="no" data-reply="${esc(key)}" data-player="${esc(id)}" ${answer==='no'?'checked':''}> No</label>
+  </div></div>`;
+ }).join('');
+ return `<div class="published"><h4>${type}</h4><p><b>Fecha:</b> ${esc(dateText(item.date))}</p><p><b>Hora:</b> ${esc(item.time||'Sin indicar')}</p><p><b>Lugar:</b> ${esc(item.place||'Sin indicar')}</p><p><b>Jugadores:</b></p><div class="attendance-list">${rows||'<p>No hay jugadores seleccionados.</p>'}</div></div>`;
+}
 function renderAll(){
  renderPlayers();renderRosters();
  $('trainingPreview').innerHTML=training?recordHTML(training,'Asistencia a entrenamiento'):'<div class="empty">Todavía no hay una asistencia publicada.</div>';
  $('callPreview').innerHTML=call?recordHTML(call,'Convocatoria'):'<div class="empty">Todavía no hay una convocatoria publicada.</div>';
- $('benTraining').innerHTML=training?recordHTML(training,'Asistencia a entrenamiento'):'<div class="empty">No hay ningún entrenamiento publicado.</div>';
- $('benCall').innerHTML=call?recordHTML(call,'Convocatoria'):'<div class="empty">No hay ninguna convocatoria publicada.</div>';
+ $('benTraining').innerHTML=training?benjaminesRecordHTML(training,'Asistencia a entrenamiento','training'):'<div class="empty">No hay ningún entrenamiento publicado.</div>';
+ $('benCall').innerHTML=call?benjaminesRecordHTML(call,'Convocatoria','call'):'<div class="empty">No hay ninguna convocatoria publicada.</div>';
 }
 $('playerForm').addEventListener('submit',e=>{e.preventDefault();const name=$('playerName').value.trim();if(!name)return;if(players.some(p=>p.name.toLocaleLowerCase('es')===name.toLocaleLowerCase('es'))){alert('Ese jugador ya está registrado.');return}players.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()),name,position:$('playerPosition').value});save('ec_players',players);$('playerName').value='';renderAll()});
 $('publishTraining').onclick=()=>{if(!$('trainDate').value||!$('trainTime').value||!$('trainPlace').value.trim()){alert('Completa fecha, hora y lugar.');return}training={date:$('trainDate').value,time:$('trainTime').value,place:$('trainPlace').value.trim(),players:selectedIds('trainingRoster')};save('ec_training',training);renderAll();alert('Asistencia publicada en Benjamines.')};
 function makeCall(){if(!$('callDate').value||!$('callTime').value||!$('callPlace').value.trim()){alert('Completa fecha, hora y lugar.');return null}call={date:$('callDate').value,time:$('callTime').value,place:$('callPlace').value.trim(),players:selectedIds('callRoster')};save('ec_call',call);renderAll();return call}
 $('publishCall').onclick=()=>{if(makeCall())alert('Convocatoria publicada en Benjamines.')};
 $('shareWhatsApp').onclick=()=>{const item=makeCall();if(!item)return;const names=playerNames(item.players);const msg=`📣 CONVOCATORIA · ESCUELA CADISTA\n📅 Fecha: ${dateText(item.date)}\n🕒 Hora: ${item.time}\n📍 Lugar: ${item.place}\n\n👥 Jugadores convocados:\n${names.length?names.map(n=>'• '+n).join('\n'):'Sin jugadores seleccionados'}`;window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener')};
+document.addEventListener('change',e=>{
+ const control=e.target;
+ if(!control.matches('input[type="radio"][data-reply][data-player]'))return;
+ const key=control.dataset.reply, playerId=control.dataset.player;
+ const item=key==='training'?training:call;
+ if(!item)return;
+ item.responses=item.responses||{};
+ item.responses[playerId]=control.value;
+ if(key==='training'){training=item;save('ec_training',training)}
+ else{call=item;save('ec_call',call)}
+});
 document.querySelectorAll('[data-main]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-main]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.main))});
 document.querySelectorAll('[data-admin]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-admin]').forEach(x=>x.classList.toggle('active',x===b));['jugadores','asistencia','convocatoria'].forEach(s=>$('admin-'+s).classList.toggle('active',s===b.dataset.admin))});
 document.querySelectorAll('[data-ben]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-ben]').forEach(x=>x.classList.toggle('active',x===b));['asistencia','convocatoria'].forEach(s=>$('ben-'+s).classList.toggle('active',s===b.dataset.ben))});
