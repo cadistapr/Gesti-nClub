@@ -647,3 +647,32 @@ document.querySelectorAll('[data-ben]').forEach(b=>b.onclick=()=>{document.query
 renderAll();
 </script>
 </body></html>
+<style id="escuela-cadista-azul-blanco">
+:root{--blue:#174a8b;--deep:#103563;--yellow:#174a8b;--bg:#f4f7fb;--ink:#172334;--muted:#607086;--line:#d8e2ef;--white:#fff}
+body{background:#f4f7fb;color:#172334}
+header{background:linear-gradient(120deg,#103563 0%,#174a8b 100%);border-bottom:4px solid #fff;color:#fff}
+.brand p{color:#e5efff}
+.tab{background:#ffffff20;color:#fff}
+.tab.active{background:#f4f7fb;color:#103563;box-shadow:inset 0 3px 0 #174a8b}
+.subtab{background:#fff;color:#174a8b;border-color:#d8e2ef}
+.subtab.active{background:#174a8b;color:#fff;border-color:#174a8b}
+h2,.history-item strong,.published h4{color:#103563}
+.primary{background:#174a8b;color:#fff}
+.secondary{background:#e8f0fa;color:#174a8b}
+.whatsapp{background:#174a8b;color:#fff}
+.published{border-left:5px solid #174a8b;background:#f4f8ff}
+.history-item{border-left-color:#174a8b}
+.check input{accent-color:#174a8b}
+.choice:has(input[value="si"]:checked),.choice:has(input[value="no"]:checked){color:#fff;background:#174a8b;border-color:#174a8b;box-shadow:0 3px 9px rgba(23,74,139,.2)}
+.attendance-row.ben-player:has(.choice input:checked){border-color:#b8cce5;background:#f2f7fd}
+.benjamines-hero{background:linear-gradient(135deg,#103563,#174a8b);color:#fff}
+.benjamines-hero h3,.benjamines-hero p{color:#fff}
+.benjamines-details .benjamines-chip{color:#103563;border-color:#d8e2ef;background:#fff}
+.benjamines-hero + .benjamines-details .benjamines-chip{border-left:5px solid #174a8b;background:#fff;color:#103563}
+.record-actions .edit-record{background:#e8f0fa;color:#174a8b}
+.record-actions .delete-record{background:#e8f0fa;color:#174a8b}
+.attendance-row input[type=checkbox]{accent-color:#174a8b}
+.roster-note{background:#eef4fc;color:#24364d}
+.empty{background:#f7f9fc;border-color:#cbd8e8;color:#607086}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #9bb9df;outline-offset:2px}
+</style>
