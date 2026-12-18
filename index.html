@@ -46,6 +46,7 @@ button{font:inherit}
 .section{display:none}.section.active{display:block}
 footer{text-align:center;color:#8a94a6;font-size:11px;padding:15px}
 @media(max-width:560px){.grid{grid-template-columns:1fr 1fr}.brand img{width:56px;height:56px}.tab{flex:1;padding:13px 8px}.roster{grid-template-columns:1fr}.card{padding:14px}}
+.history-item{padding:12px;border:1px solid var(--line,#dbe2ea);border-radius:12px;margin:8px 0}.history-item>summary{cursor:pointer}.history-entry{padding:10px 0;border-top:1px solid #e5e7eb;margin-top:8px}.attendance-row input[type=checkbox]{width:22px;height:22px;accent-color:#e4bd25}.attendance-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 10px;border-bottom:1px solid #e5e7eb}
 </style>
 </head>
 <body>
@@ -83,7 +84,7 @@ footer{text-align:center;color:#8a94a6;font-size:11px;padding:15px}
     <h2>Asistencia a entrenamiento</h2><p class="muted">Todos los jugadores registrados aparecerán automáticamente al publicar.</p>
     <div class="grid">
      <div class="field"><label for="trainDate">Fecha</label><input type="date" id="trainDate"></div>
-     
+     <div class="field"><label for="trainTime">Hora</label><input type="time" id="trainTime"></div>
      <div class="field full"><label for="trainPlace">Lugar de entrenamiento</label><input id="trainPlace" placeholder="Lugar"></div>
     </div>
     <div class="roster-note">La publicación incluirá automáticamente a toda la plantilla registrada. No tienes que seleccionar jugadores.</div>
@@ -93,14 +94,15 @@ footer{text-align:center;color:#8a94a6;font-size:11px;padding:15px}
   </div>
   <div id="admin-convocatoria" class="section">
    <div class="card">
-    <h2>Convocatoria</h2><p class="muted">Completa los datos: toda la plantilla se incluirá automáticamente.</p>
+    <h2>Convocatoria</h2><p class="muted">Publica primero el día, hora y lugar para que Benjamines confirme quién puede asistir. Después selecciona a los convocados y cierra la convocatoria.</p>
     <div class="grid">
      <div class="field"><label for="callDate">Fecha</label><input type="date" id="callDate"></div>
-     
+     <div class="field"><label for="callTime">Hora</label><input type="time" id="callTime"></div>
      <div class="field full"><label for="callPlace">Lugar</label><input id="callPlace" placeholder="Lugar de convocatoria"></div>
     </div>
-    <div class="roster-note">Se convocará automáticamente a todos los jugadores registrados, sin selección manual.</div>
-    <div class="actions"><button class="primary" id="publishCall">Publicar convocatoria</button><button class="whatsapp" id="shareWhatsApp">Publicar en WhatsApp</button></div>
+    <div class="roster-note">Primero se publicará la consulta en Benjamines. Los jugadores que marquen «Sí» aparecerán aquí para que el administrador confirme la lista definitiva.</div>
+    <div class="actions"><button class="primary" id="publishCall">Publicar para confirmar asistencia</button><button class="primary" id="closeCall" disabled>Cerrar convocatoria</button><button class="whatsapp" id="shareWhatsApp" disabled>Compartir por WhatsApp</button></div>
+    <div id="adminCallRoster" class="attendance-list"></div>
     <p class="small">WhatsApp abrirá el mensaje preparado para que el administrador elija el chat y lo envíe.</p>
    </div>
    <div class="card"><h3>Última convocatoria</h3><div id="callPreview" class="empty">Todavía no hay una convocatoria publicada.</div></div><div class="card"><h3>Histórico de convocatorias</h3><div id="callHistory" class="empty">Todavía no hay publicaciones anteriores.</div></div>
@@ -142,20 +144,32 @@ function dateText(v){if(!v)return 'Sin indicar';const [y,m,d]=v.split('-');retur
 function recordHTML(item,type){
  if(!item)return '<div class="empty">Todavía no hay una publicación.</div>';
  const names=snapshotNames(item);
- return `<div class="published"><h4>${type}</h4><p><b>Fecha:</b> ${esc(dateText(item.date))}</p><p><b>Lugar:</b> ${esc(item.place||'Sin indicar')}</p><p><b>${type==='Convocatoria'?'Convocados':'Jugadores incluidos'} (${names.length}):</b></p>${names.length?'<ul>'+names.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>':'<p>No había jugadores registrados al publicar.</p>'}</div>`;
+ return `<div class="published"><h4>${type}</h4><p><b>Fecha:</b> ${esc(dateText(item.date))}</p><p><b>Hora:</b> ${esc(item.time||'Sin indicar')}</p><p><b>Lugar:</b> ${esc(item.place||'Sin indicar')}</p><p><b>${type==='Convocatoria'?'Convocados':'Jugadores incluidos'} (${names.length}):</b></p>${names.length?'<ul>'+names.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>':'<p>No había jugadores registrados al publicar.</p>'}</div>`;
 }
 function benjaminesRecordHTML(item,type,key){
  if(!item)return '<div class="empty">No hay ninguna publicación.</div>';
  const ids=item.players||[], names=snapshotNames(item), responses=item.responses||{};
+ const yes=ids.filter(id=>responses[id]==='si').length, no=ids.filter(id=>responses[id]==='no').length;
  const rows=names.map((name,index)=>{
   const id=ids[index]||'', answer=id?responses[id]||'':'', group='reply-'+key+'-'+id;
   return `<div class="attendance-row ben-player"><span class="attendance-name">${esc(name)}</span><div class="choices"><label class="choice"><input type="radio" name="${esc(group)}" value="si" data-reply="${esc(key)}" data-player="${esc(id)}" ${answer==='si'?'checked':''}> Sí</label><label class="choice"><input type="radio" name="${esc(group)}" value="no" data-reply="${esc(key)}" data-player="${esc(id)}" ${answer==='no'?'checked':''}> No</label></div></div>`;
  }).join('');
- return `<div class="benjamines-hero"><h3>${type==='Convocatoria'?'¡Día de partido!':'¡Nos vemos en el entrenamiento!'}</h3><p>ESCUELA CADISTA PR · Todos juntos, equipo.</p></div><div class="benjamines-details"><span class="benjamines-chip">📅 ${esc(dateText(item.date))}</span><span class="benjamines-chip">📍 ${esc(item.place||'Lugar por confirmar')}</span><span class="benjamines-chip">👥 ${names.length} jugadores</span></div><p><b>${type==='Convocatoria'?'Jugadores convocados':'Plantilla convocada'}:</b></p><div class="attendance-list">${rows||'<p class="empty">No hay jugadores registrados.</p>'}</div>`;
+ const heading=type==='Convocatoria'?'Día de partido':'Nos vemos en el entrenamiento';
+ return `<div class="benjamines-hero"><h3>${heading}</h3></div><div class="benjamines-details"><span class="benjamines-chip">📆 ${esc(dateText(item.date))}</span><span class="benjamines-chip">⌚ ${esc(item.time||'Hora por confirmar')}</span><span class="benjamines-chip">⚽ ${esc(item.place||'Lugar por confirmar')}</span></div><div class="benjamines-details"><span class="benjamines-chip">Van: ${yes}</span><span class="benjamines-chip">No van: ${no}</span></div><div class="attendance-list">${rows||'<p class="empty">No hay jugadores registrados.</p>'}</div>`;
 }
 function historyHTML(items,type){
  if(!items.length)return '<div class="empty">Todavía no hay publicaciones anteriores.</div>';
- return '<div class="history-list">'+[...items].reverse().map(item=>`<div class="history-item"><strong>${type} · ${esc(dateText(item.date))}</strong><p class="small">Lugar: ${esc(item.place||'Sin indicar')} · ${snapshotNames(item).length} jugadores</p><details><summary>Ver jugadores</summary><ul>${snapshotNames(item).map(n=>'<li>'+esc(n)+'</li>').join('')}</ul></details></div>`).join('')+'</div>';
+ const groups={};
+ [...items].forEach(item=>{const key=item.date||'sin-fecha';(groups[key]??=[]).push(item)});
+ return '<div class="history-list">'+Object.keys(groups).sort((a,b)=>b.localeCompare(a)).map(date=>`<details class="history-item"><summary><strong>${esc(dateText(date))}</strong> · ${groups[date].length} publicación(es)</summary>${groups[date].map(item=>`<div class="history-entry"><strong>${type}</strong><p class="small">Hora: ${esc(item.time||'Sin indicar')} · Lugar: ${esc(item.place||'Sin indicar')} · ${snapshotNames(item).length} jugadores</p><details><summary>Ver jugadores</summary><ul>${snapshotNames(item).map(n=>'<li>'+esc(n)+'</li>').join('')}</ul></details></div>`).join('')}</details>`).join('')+'</div>';
+}
+function renderAdminCallRoster(){
+ const host=$('adminCallRoster'); if(!host)return;
+ if(!call){host.innerHTML='<p class="empty">Publica la convocatoria para recoger las respuestas de Benjamines.</p>';return}
+ const ids=call.players||[], responses=call.responses||{};
+ if(call.closed){host.innerHTML='<p class="roster-note">Convocatoria cerrada. Jugadores convocados: ${(call.selectedNames||[]).length}.</p>'+(call.selectedNames||[]).map(n=>`<div class="attendance-row"><strong>${esc(n)}</strong><span>✓ Convocado</span></div>`).join('');return}
+ const yesIds=ids.filter(id=>responses[id]==='si');
+ host.innerHTML='<h3>Jugadores que han marcado Sí</h3>'+(yesIds.length?yesIds.map(id=>{const player=players.find(p=>p.id===id);const name=player?.name||snapshotNames(call)[ids.indexOf(id)]||'Jugador';const checked=(call.selectedIds||yesIds).includes(id);return `<label class="attendance-row"><span>${esc(name)}</span><input type="checkbox" data-call-select="${esc(id)}" ${checked?'checked':''}></label>`}).join(''):'<p class="empty">Todavía no hay jugadores que hayan marcado Sí.</p>');
 }
 function renderAll(){
  renderPlayers();
@@ -165,32 +179,46 @@ function renderAll(){
  $('callHistory').innerHTML=historyHTML(callHistory,'Convocatoria');
  $('benTraining').innerHTML=training?benjaminesRecordHTML(training,'Asistencia a entrenamiento','training'):'<div class="empty">No hay ningún entrenamiento publicado.</div>';
  $('benCall').innerHTML=call?benjaminesRecordHTML(call,'Convocatoria','call'):'<div class="empty">No hay ninguna convocatoria publicada.</div>';
+ renderAdminCallRoster();
+ $('closeCall').disabled=!call||!!call.closed; $('shareWhatsApp').disabled=!call||!call.closed;
 }
 $('playerForm').addEventListener('submit',e=>{e.preventDefault();const name=$('playerName').value.trim();if(!name)return;if(players.some(p=>p.name.toLocaleLowerCase('es')===name.toLocaleLowerCase('es'))){alert('Ese jugador ya está registrado.');return}players.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()),name,position:$('playerPosition').value});save('ec_players',players);$('playerName').value='';renderAll()});
 $('publishTraining').onclick=()=>{
- if(!$('trainDate').value||!$('trainPlace').value.trim()){alert('Completa fecha y lugar.');return}
+ if(!$('trainDate').value||!$('trainTime').value||!$('trainPlace').value.trim()){alert('Completa fecha, hora y lugar.');return}
  const ids=sorted().map(p=>p.id);
- training={date:$('trainDate').value,place:$('trainPlace').value.trim(),players:ids,playerNames:playerNames(ids),publishedAt:new Date().toISOString()};
+ training={date:$('trainDate').value,time:$('trainTime').value,place:$('trainPlace').value.trim(),players:ids,playerNames:playerNames(ids),publishedAt:new Date().toISOString()};
  trainingHistory.push(training);save('ec_training',training);save('ec_training_history',trainingHistory);renderAll();alert('Asistencia publicada en Benjamines con toda la plantilla.');
 };
 function makeCall(){
- if(!$('callDate').value||!$('callPlace').value.trim()){alert('Completa fecha y lugar.');return null}
+ if(!$('callDate').value||!$('callTime').value||!$('callPlace').value.trim()){alert('Completa fecha, hora y lugar.');return null}
  const ids=sorted().map(p=>p.id);
- call={date:$('callDate').value,place:$('callPlace').value.trim(),players:ids,playerNames:playerNames(ids),publishedAt:new Date().toISOString()};
- callHistory.push(call);save('ec_call',call);save('ec_call_history',callHistory);renderAll();return call
+ call={date:$('callDate').value,time:$('callTime').value,place:$('callPlace').value.trim(),players:ids,playerNames:playerNames(ids),responses:{},selectedNames:[],closed:false,publishedAt:new Date().toISOString()};
+ save('ec_call',call);renderAll();return call
 }
-$('publishCall').onclick=()=>{if(makeCall())alert('Convocatoria publicada en Benjamines con toda la plantilla.')};
-$('shareWhatsApp').onclick=()=>{const item=makeCall();if(!item)return;const names=snapshotNames(item);const msg=`📣 CONVOCATORIA · ESCUELA CADISTA PR\n📅 Fecha: ${dateText(item.date)}\n📍 Lugar: ${item.place}\n\n👥 Jugadores convocados:\n${names.length?names.map(n=>'• '+n).join('\n'):'Sin jugadores registrados'}`;window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener')};
+$('publishCall').onclick=()=>{if(makeCall())alert('Convocatoria publicada en Benjamines. Cuando hayan respondido, podrás elegir a los convocados y cerrarla.')};
+$('closeCall').onclick=()=>{
+ if(!call||call.closed)return;
+ const selected=[...document.querySelectorAll('[data-call-select]:checked')].map(x=>x.dataset.callSelect);
+ call.selectedIds=selected;call.selectedNames=selected.map(id=>{const p=players.find(x=>x.id===id);return p?.name||snapshotNames(call)[(call.players||[]).indexOf(id)]}).filter(Boolean);call.closed=true;
+ callHistory.push(call);save('ec_call',call);save('ec_call_history',callHistory);renderAll();alert('Convocatoria cerrada. Ya puedes compartirla por WhatsApp.');
+};
+$('shareWhatsApp').onclick=()=>{
+ if(!call||!call.closed)return;
+ const names=call.selectedNames||[];
+ const msg=`hoy jugamos 💛💙\n📆 ${dateText(call.date)}\n⌚ ${call.time}\n⚽ ${call.place}\n\n${names.map(n=>'• '+n).join('\n')}\n\nNo olvidar traer agua, espinilleras y las dos equipaciones por lo que pueda ocurrir.`;
+ window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener');
+};
 document.addEventListener('change',e=>{
  const control=e.target;
+ if(control.matches('input[data-call-select]')){if(!call||call.closed)return;call.selectedIds=[...document.querySelectorAll('[data-call-select]:checked')].map(x=>x.dataset.callSelect);save('ec_call',call);return}
  if(!control.matches('input[type="radio"][data-reply][data-player]'))return;
  const key=control.dataset.reply, playerId=control.dataset.player;
  const item=key==='training'?training:call;
  if(!item)return;
  item.responses=item.responses||{};
  item.responses[playerId]=control.value;
- if(key==='training'){training=item;save('ec_training',training)}
- else{call=item;save('ec_call',call)}
+ if(key==='training'){training=item;save('ec_training',training);$('benTraining').innerHTML=benjaminesRecordHTML(training,'Asistencia a entrenamiento','training')}
+ else{call=item;save('ec_call',call);$('benCall').innerHTML=benjaminesRecordHTML(call,'Convocatoria','call');renderAdminCallRoster()}
 });
 document.querySelectorAll('[data-main]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-main]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.main))});
 document.querySelectorAll('[data-admin]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-admin]').forEach(x=>x.classList.toggle('active',x===b));['jugadores','asistencia','convocatoria'].forEach(s=>$('admin-'+s).classList.toggle('active',s===b.dataset.admin))});
