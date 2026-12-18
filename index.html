@@ -83,6 +83,20 @@ footer{text-align:center;color:#8a94a6;font-size:11px;padding:15px}
  .choice{width:100%;min-height:42px}
 }
 
+
+/* Gestión de publicaciones desde Administrador */
+.record-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid #e7ebf1}
+.record-actions button{border:0;border-radius:9px;padding:9px 14px;font-weight:800;font-size:13px;cursor:pointer}
+.record-actions .edit-record{background:#e8f1ff;color:#174b8b}
+.record-actions .delete-record{background:#fff0f0;color:#b42323}
+.record-actions button:active{transform:scale(.97)}
+/* Fecha, hora y lugar más visibles en Benjamines */
+.benjamines-hero + .benjamines-details{display:grid;grid-template-columns:1fr;gap:10px;margin:15px 0}
+.benjamines-hero + .benjamines-details .benjamines-chip{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;min-height:52px;padding:13px 16px;border:2px solid #d5e0ef;border-radius:13px;background:linear-gradient(100deg,#fff,#f3f7ff);font-size:16px;font-weight:850;color:#071b35;box-shadow:0 3px 10px rgba(7,27,53,.08)}
+.benjamines-hero + .benjamines-details .benjamines-chip:first-child{border-left:6px solid #f0c419}
+.benjamines-hero + .benjamines-details .benjamines-chip:nth-child(2){border-left:6px solid #168449}
+.benjamines-hero + .benjamines-details .benjamines-chip:nth-child(3){border-left:6px solid #174b8b}
+@media(min-width:560px){.benjamines-hero + .benjamines-details{grid-template-columns:repeat(3,minmax(0,1fr))}.benjamines-hero + .benjamines-details .benjamines-chip{font-size:14px;padding:12px}}
 </style>
 </head>
 <body>
@@ -177,10 +191,12 @@ function renderPlayers(){
 function playerNames(ids){return ids.map(id=>players.find(p=>p.id===id)).filter(Boolean).map(p=>p.name).sort((a,b)=>a.localeCompare(b,'es'))}
 function snapshotNames(item){return item.playerNames||playerNames(item.players||[])}
 function dateText(v){if(!v)return 'Sin indicar';const [y,m,d]=v.split('-');return `${d}/${m}/${y}`}
+function recordKey(item){return String(item.publishedAt||[item.date,item.time,item.place].join('|'))}
+function adminRecordActions(item,type){return `<div class="record-actions"><button type="button" class="edit-record" data-record-action="edit" data-record-type="${type}" data-record-id="${esc(recordKey(item))}">Modificar</button><button type="button" class="delete-record" data-record-action="delete" data-record-type="${type}" data-record-id="${esc(recordKey(item))}">Eliminar</button></div>`}
 function recordHTML(item,type){
  if(!item)return '<div class="empty">Todavía no hay una publicación.</div>';
- const names=snapshotNames(item);
- return `<div class="published"><h4>${type}</h4><p><b>Fecha:</b> ${esc(dateText(item.date))}</p><p><b>Hora:</b> ${esc(item.time||'Sin indicar')}</p><p><b>Lugar:</b> ${esc(item.place||'Sin indicar')}</p><p><b>${type==='Convocatoria'?'Convocados':'Jugadores incluidos'} (${names.length}):</b></p>${names.length?'<ul>'+names.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>':'<p>No había jugadores registrados al publicar.</p>'}</div>`;
+ const names=snapshotNames(item), kind=type==='Convocatoria'?'call':'training';
+ return `<div class="published"><h4>${type}</h4><p><b>Fecha:</b> ${esc(dateText(item.date))}</p><p><b>Hora:</b> ${esc(item.time||'Sin indicar')}</p><p><b>Lugar:</b> ${esc(item.place||'Sin indicar')}</p><p><b>${type==='Convocatoria'?'Convocados':'Jugadores incluidos'} (${names.length}):</b></p>${names.length?'<ul>'+names.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>':'<p>No había jugadores registrados al publicar.</p>'}${adminRecordActions(item,kind)}</div>`;
 }
 function benjaminesRecordHTML(item,type,key){
  if(!item)return '<div class="empty">No hay ninguna publicación.</div>';
@@ -197,7 +213,30 @@ function historyHTML(items,type){
  if(!items.length)return '<div class="empty">Todavía no hay publicaciones anteriores.</div>';
  const groups={};
  [...items].forEach(item=>{const key=item.date||'sin-fecha';(groups[key]??=[]).push(item)});
- return '<div class="history-list">'+Object.keys(groups).sort((a,b)=>b.localeCompare(a)).map(date=>`<details class="history-item"><summary><strong>${esc(dateText(date))}</strong> · ${groups[date].length} publicación(es)</summary>${groups[date].map(item=>`<div class="history-entry"><strong>${type}</strong><p class="small">Hora: ${esc(item.time||'Sin indicar')} · Lugar: ${esc(item.place||'Sin indicar')} · ${snapshotNames(item).length} jugadores</p><details><summary>Ver jugadores</summary><ul>${snapshotNames(item).map(n=>'<li>'+esc(n)+'</li>').join('')}</ul></details></div>`).join('')}</details>`).join('')+'</div>';
+ const kind=type==='Convocatoria'?'call':'training';
+ return '<div class="history-list">'+Object.keys(groups).sort((a,b)=>b.localeCompare(a)).map(date=>`<details class="history-item"><summary><strong>${esc(dateText(date))}</strong> · ${groups[date].length} publicación(es)</summary>${groups[date].map(item=>`<div class="history-entry"><strong>${type}</strong><p class="small">Hora: ${esc(item.time||'Sin indicar')} · Lugar: ${esc(item.place||'Sin indicar')} · ${snapshotNames(item).length} jugadores</p><details><summary>Ver jugadores</summary><ul>${snapshotNames(item).map(n=>'<li>'+esc(n)+'</li>').join('')}</ul></details>${adminRecordActions(item,kind)}</div>`).join('')}</details>`).join('')+'</div>';
+}
+function manageRecord(action,type,id){
+ const isCall=type==='call', key=isCall?'ec_call_history':'ec_training_history';
+ let list=isCall?callHistory:trainingHistory, current=isCall?call:training;
+ let item=list.find(x=>recordKey(x)===id)||(current&&recordKey(current)===id?current:null);
+ if(!item)return;
+ if(action==='edit'){
+  const date=prompt('Modificar fecha (AAAA-MM-DD):',item.date||'');if(date===null)return;
+  const time=prompt('Modificar hora (HH:MM):',item.time||'');if(time===null)return;
+  const place=prompt('Modificar lugar:',item.place||'');if(place===null)return;
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!/^\d{2}:\d{2}$/.test(time)||!place.trim()){alert('Introduce una fecha, hora y lugar válidos.');return}
+  item.date=date;item.time=time;item.place=place.trim();
+  list=list.map(x=>recordKey(x)===id?item:x);
+  if(isCall){call=call&&recordKey(call)===id?item:call;callHistory=list;save('ec_call',call);save(key,callHistory)}
+  else{training=training&&recordKey(training)===id?item:training;trainingHistory=list;save('ec_training',training);save(key,trainingHistory)}
+  renderAll();alert('Publicación modificada correctamente.');return;
+ }
+ if(!confirm('¿Seguro que quieres eliminar esta publicación? Esta acción no se puede deshacer.'))return;
+ list=list.filter(x=>recordKey(x)!==id);
+ if(isCall){callHistory=list;if(call&&recordKey(call)===id)call=list[list.length-1]||null;save('ec_call',call);save(key,callHistory)}
+ else{trainingHistory=list;if(training&&recordKey(training)===id)training=list[list.length-1]||null;save('ec_training',training);save(key,trainingHistory)}
+ renderAll();alert('Publicación eliminada.');
 }
 function renderAdminCallRoster(){
  const host=$('adminCallRoster'); if(!host)return;
@@ -244,6 +283,10 @@ $('shareWhatsApp').onclick=()=>{
  const msg=`hoy jugamos 💛💙\n📆 ${dateText(call.date)}\n⌚ ${call.time}\n⚽ ${call.place}\n\n${names.map(n=>'• '+n).join('\n')}\n\nNo olvidar traer agua, espinilleras y las dos equipaciones por lo que pueda ocurrir.`;
  window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener');
 };
+document.addEventListener('click',e=>{
+ const button=e.target.closest('[data-record-action]');if(!button)return;
+ manageRecord(button.dataset.recordAction,button.dataset.recordType,button.dataset.recordId);
+});
 document.addEventListener('change',e=>{
  const control=e.target;
  if(control.matches('input[data-call-select]')){if(!call||call.closed)return;call.selectedIds=[...document.querySelectorAll('[data-call-select]:checked')].map(x=>x.dataset.callSelect);save('ec_call',call);return}
