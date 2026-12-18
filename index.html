@@ -6,15 +6,15 @@
 <meta name="theme-color" content="#123f82">
 <title>Gestión Escuela Cadista</title>
 <style>
-:root{--blue:#12458c;--deep:#0b2d62;--yellow:#f4c51d;--bg:#f3f5f8;--ink:#17243a;--muted:#667085;--line:#e2e7ef;--white:#fff}
+:root{--blue:#123f82;--deep:#071b35;--yellow:#f4c51d;--bg:#f2f4f7;--ink:#101820;--muted:#667085;--line:#e2e7ef;--white:#fff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-header{background:linear-gradient(135deg,var(--deep),var(--blue));color:#fff;padding:18px 16px 0;box-shadow:0 3px 14px #102e5c25}
+header{background:linear-gradient(120deg,#050505 0%,var(--deep) 48%,var(--blue) 100%);color:#fff;padding:18px 16px 0;box-shadow:0 4px 18px #071b3540;border-bottom:4px solid var(--yellow)}
 .brand{display:flex;align-items:center;gap:12px;max-width:980px;margin:auto;padding-bottom:16px}
 .brand img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:14px;padding:3px}
 .brand h1{font-size:clamp(18px,4vw,25px);line-height:1.15;margin:0}.brand p{margin:5px 0 0;color:#dce7fa;font-size:12px}
 .tabs{display:flex;max-width:980px;margin:auto;gap:6px}
 .tab{border:0;background:#ffffff20;color:#eaf1ff;padding:13px 18px;font-weight:750;border-radius:12px 12px 0 0;cursor:pointer}
-.tab.active{background:var(--bg);color:var(--deep)}
+.tab.active{background:var(--bg);color:var(--deep);box-shadow:inset 0 3px 0 var(--yellow)}
 main{max-width:980px;margin:20px auto;padding:0 14px 40px}
 .panel{display:none}.panel.active{display:block}
 .subtabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
@@ -29,7 +29,7 @@ input,select{width:100%;padding:12px;border:1px solid #cfd7e3;border-radius:10px
 .field{margin-bottom:12px}.full{grid-column:1/-1}
 button{font:inherit}
 .primary,.secondary,.danger,.whatsapp{border:0;border-radius:10px;padding:12px 15px;font-weight:750;cursor:pointer}
-.primary{background:var(--blue);color:#fff}.secondary{background:#eaf0fa;color:var(--blue)}.danger{background:#fff0ef;color:#b42318;padding:8px 10px}.whatsapp{background:#16864a;color:#fff}
+.primary{background:linear-gradient(135deg,var(--blue),var(--deep));color:#fff}.secondary{background:#eaf0fa;color:var(--blue)}.danger{background:#fff0ef;color:#b42318;padding:8px 10px}.whatsapp{background:#16864a;color:#fff}
 .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:8px}
 .player-list{display:grid;gap:8px}.player{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
 .player strong{font-size:14px}.pos-title{color:var(--blue);font-size:13px;font-weight:800;margin:15px 0 7px}
@@ -37,9 +37,12 @@ button{font:inherit}
 .roster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 .check{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:10px;padding:9px;font-size:14px}
 .check input{width:18px;height:18px;min-height:0;accent-color:var(--blue)}
-.published{border-left:4px solid var(--yellow);padding:13px;border-radius:10px;background:#fffdf3;margin-top:10px}
+.published{border-left:5px solid var(--yellow);padding:15px;border-radius:12px;background:linear-gradient(135deg,#fffdf2,#fff 72%);margin-top:10px;box-shadow:0 4px 14px #071b3510}
 .published h4{margin:0 0 6px;color:var(--deep)}.published p{margin:4px 0;font-size:14px}\n.attendance-list{display:grid;gap:8px;margin-top:10px}.attendance-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}.attendance-name{font-weight:650;font-size:14px}.choices{display:flex;gap:12px;flex-shrink:0}.choice{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:700}.choice input{width:18px;height:18px;min-height:0;accent-color:var(--blue)}
 .small{font-size:12px;color:var(--muted)}
+.history-list{display:grid;gap:10px}.history-item{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:11px;padding:12px;background:#fff}.history-item strong{color:var(--deep)}
+.benjamines-hero{background:linear-gradient(135deg,#071b35,#123f82 68%,#f4c51d);color:#fff;border-radius:15px;padding:17px;margin-bottom:12px;box-shadow:0 7px 18px #071b3525}.benjamines-hero h3{font-size:19px;margin:0 0 5px;color:#fff}.benjamines-hero p{margin:0;color:#f5f7fb;font-size:13px}.benjamines-details{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.benjamines-chip{background:#fff;border:1px solid #e6e9ef;border-radius:999px;padding:7px 11px;font-size:13px;font-weight:750;color:#071b35}.ben-player{background:#fff;border:1px solid #e2e7ef;border-radius:10px;padding:10px 12px}.ben-player .attendance-name{font-weight:750;color:#101820}.roster-note{background:#f7f8fa;border-radius:10px;padding:11px;color:#343b46;font-size:13px}
+
 .section{display:none}.section.active{display:block}
 footer{text-align:center;color:#8a94a6;font-size:11px;padding:15px}
 @media(max-width:560px){.grid{grid-template-columns:1fr 1fr}.brand img{width:56px;height:56px}.tab{flex:1;padding:13px 8px}.roster{grid-template-columns:1fr}.card{padding:14px}}
@@ -77,30 +80,30 @@ footer{text-align:center;color:#8a94a6;font-size:11px;padding:15px}
   </div>
   <div id="admin-asistencia" class="section">
    <div class="card">
-    <h2>Asistencia a entrenamiento</h2><p class="muted">Indica los datos del entrenamiento y marca los jugadores que asistirán.</p>
+    <h2>Asistencia a entrenamiento</h2><p class="muted">Todos los jugadores registrados aparecerán automáticamente al publicar.</p>
     <div class="grid">
      <div class="field"><label for="trainDate">Fecha</label><input type="date" id="trainDate"></div>
-     <div class="field"><label for="trainTime">Hora</label><input type="time" id="trainTime"></div>
+     
      <div class="field full"><label for="trainPlace">Lugar de entrenamiento</label><input id="trainPlace" placeholder="Lugar"></div>
     </div>
-    <h3>Jugadores</h3><div id="trainingRoster" class="roster"></div>
+    <div class="roster-note">La publicación incluirá automáticamente a toda la plantilla registrada. No tienes que seleccionar jugadores.</div>
     <div class="actions"><button class="primary" id="publishTraining">Publicar asistencia</button></div>
    </div>
-   <div class="card"><h3>Última publicación</h3><div id="trainingPreview" class="empty">Todavía no hay una asistencia publicada.</div></div>
+   <div class="card"><h3>Última publicación</h3><div id="trainingPreview" class="empty">Todavía no hay una asistencia publicada.</div></div><div class="card"><h3>Histórico de asistencias</h3><div id="trainingHistory" class="empty">Todavía no hay publicaciones anteriores.</div></div>
   </div>
   <div id="admin-convocatoria" class="section">
    <div class="card">
-    <h2>Convocatoria</h2><p class="muted">Completa los datos y selecciona los jugadores convocados.</p>
+    <h2>Convocatoria</h2><p class="muted">Completa los datos: toda la plantilla se incluirá automáticamente.</p>
     <div class="grid">
      <div class="field"><label for="callDate">Fecha</label><input type="date" id="callDate"></div>
-     <div class="field"><label for="callTime">Hora</label><input type="time" id="callTime"></div>
+     
      <div class="field full"><label for="callPlace">Lugar</label><input id="callPlace" placeholder="Lugar de convocatoria"></div>
     </div>
-    <h3>Jugadores convocados</h3><div id="callRoster" class="roster"></div>
+    <div class="roster-note">Se convocará automáticamente a todos los jugadores registrados, sin selección manual.</div>
     <div class="actions"><button class="primary" id="publishCall">Publicar convocatoria</button><button class="whatsapp" id="shareWhatsApp">Publicar en WhatsApp</button></div>
     <p class="small">WhatsApp abrirá el mensaje preparado para que el administrador elija el chat y lo envíe.</p>
    </div>
-   <div class="card"><h3>Última convocatoria</h3><div id="callPreview" class="empty">Todavía no hay una convocatoria publicada.</div></div>
+   <div class="card"><h3>Última convocatoria</h3><div id="callPreview" class="empty">Todavía no hay una convocatoria publicada.</div></div><div class="card"><h3>Histórico de convocatorias</h3><div id="callHistory" class="empty">Todavía no hay publicaciones anteriores.</div></div>
   </div>
  </section>
  <section id="benjamines" class="panel">
@@ -112,7 +115,7 @@ footer{text-align:center;color:#8a94a6;font-size:11px;padding:15px}
   <div id="ben-convocatoria" class="section"><div class="card"><h2>Convocatoria</h2><p class="muted">Convocatoria publicada por el administrador.</p><div id="benCall" class="empty">No hay ninguna convocatoria publicada.</div></div></div>
  </section>
 </main>
-<footer>Gestión Escuela Cadista · Los datos se guardan en este dispositivo y navegador.</footer>
+<footer>Gestión Escuela Cadista · Los datos se guardan en este dispositivo y navegador; el histórico solo aparece en Administrador.</footer>
 <script>
 const POSITIONS=['Portero','Defensa','Centrocampista','Delantero'];
 const $=id=>document.getElementById(id);
@@ -120,6 +123,7 @@ const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fa
 const save=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
 let players=read('ec_players',[]);
 let training=read('ec_training',null), call=read('ec_call',null);
+let trainingHistory=read('ec_training_history',training?[training]:[]), callHistory=read('ec_call_history',call?[call]:[]);
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function sorted(){return [...players].sort((a,b)=>a.name.localeCompare(b.name,'es',{sensitivity:'base'}))}
 function renderPlayers(){
@@ -132,43 +136,51 @@ function renderPlayers(){
   group.forEach(p=>{const row=document.createElement('div');row.className='player';row.innerHTML='<strong>'+esc(p.name)+'</strong><button class="danger" type="button" aria-label="Eliminar '+esc(p.name)+'">Eliminar</button>';row.querySelector('button').onclick=()=>{if(confirm('¿Eliminar a '+p.name+'?')){players=players.filter(x=>x.id!==p.id);save('ec_players',players);renderAll()}};list.append(row)});host.append(list);
  });
 }
-function rosterMarkup(selected=[]){return sorted().map(p=>'<label class="check"><input type="checkbox" value="'+esc(p.id)+'" '+(selected.includes(p.id)?'checked':'')+'> <span>'+esc(p.name)+' <span class="small">('+esc(p.position)+')</span></span></label>').join('')||'<div class="empty full">Añade primero jugadores en la pestaña Jugadores.</div>'}
-function renderRosters(){ $('trainingRoster').innerHTML=rosterMarkup(training?.players||[]);$('callRoster').innerHTML=rosterMarkup(call?.players||[]) }
-function selectedIds(host){return [...$(host).querySelectorAll('input[type=checkbox]:checked')].map(x=>x.value)}
 function playerNames(ids){return ids.map(id=>players.find(p=>p.id===id)).filter(Boolean).map(p=>p.name).sort((a,b)=>a.localeCompare(b,'es'))}
+function snapshotNames(item){return item.playerNames||playerNames(item.players||[])}
 function dateText(v){if(!v)return 'Sin indicar';const [y,m,d]=v.split('-');return `${d}/${m}/${y}`}
 function recordHTML(item,type){
  if(!item)return '<div class="empty">Todavía no hay una publicación.</div>';
- const names=playerNames(item.players);
- return `<div class="published"><h4>${type}</h4><p><b>Fecha:</b> ${esc(dateText(item.date))}</p><p><b>Hora:</b> ${esc(item.time||'Sin indicar')}</p><p><b>Lugar:</b> ${esc(item.place||'Sin indicar')}</p><p><b>${type==='Convocatoria'?'Convocados':'Jugadores seleccionados'}:</b></p>${names.length?'<ul>'+names.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>':'<p>No se han seleccionado jugadores.</p>'}</div>`;
+ const names=snapshotNames(item);
+ return `<div class="published"><h4>${type}</h4><p><b>Fecha:</b> ${esc(dateText(item.date))}</p><p><b>Lugar:</b> ${esc(item.place||'Sin indicar')}</p><p><b>${type==='Convocatoria'?'Convocados':'Jugadores incluidos'} (${names.length}):</b></p>${names.length?'<ul>'+names.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>':'<p>No había jugadores registrados al publicar.</p>'}</div>`;
 }
 function benjaminesRecordHTML(item,type,key){
  if(!item)return '<div class="empty">No hay ninguna publicación.</div>';
- const names=playerNames(item.players);
- const responses=item.responses||{};
- const rows=names.map(name=>{
-  const id=item.players.find(pid=>players.find(p=>p.id===pid&&p.name===name));
-  const answer=id?responses[id]||'':'';
-  const group='reply-'+key+'-'+id;
-  return `<div class="attendance-row"><span class="attendance-name">${esc(name)}</span><div class="choices">
-   <label class="choice"><input type="radio" name="${esc(group)}" value="si" data-reply="${esc(key)}" data-player="${esc(id)}" ${answer==='si'?'checked':''}> Sí</label>
-   <label class="choice"><input type="radio" name="${esc(group)}" value="no" data-reply="${esc(key)}" data-player="${esc(id)}" ${answer==='no'?'checked':''}> No</label>
-  </div></div>`;
+ const ids=item.players||[], names=snapshotNames(item), responses=item.responses||{};
+ const rows=names.map((name,index)=>{
+  const id=ids[index]||'', answer=id?responses[id]||'':'', group='reply-'+key+'-'+id;
+  return `<div class="attendance-row ben-player"><span class="attendance-name">${esc(name)}</span><div class="choices"><label class="choice"><input type="radio" name="${esc(group)}" value="si" data-reply="${esc(key)}" data-player="${esc(id)}" ${answer==='si'?'checked':''}> Sí</label><label class="choice"><input type="radio" name="${esc(group)}" value="no" data-reply="${esc(key)}" data-player="${esc(id)}" ${answer==='no'?'checked':''}> No</label></div></div>`;
  }).join('');
- return `<div class="published"><h4>${type}</h4><p><b>Fecha:</b> ${esc(dateText(item.date))}</p><p><b>Hora:</b> ${esc(item.time||'Sin indicar')}</p><p><b>Lugar:</b> ${esc(item.place||'Sin indicar')}</p><p><b>Jugadores:</b></p><div class="attendance-list">${rows||'<p>No hay jugadores seleccionados.</p>'}</div></div>`;
+ return `<div class="benjamines-hero"><h3>${type==='Convocatoria'?'¡Día de partido!':'¡Nos vemos en el entrenamiento!'}</h3><p>ESCUELA CADISTA PR · Todos juntos, equipo.</p></div><div class="benjamines-details"><span class="benjamines-chip">📅 ${esc(dateText(item.date))}</span><span class="benjamines-chip">📍 ${esc(item.place||'Lugar por confirmar')}</span><span class="benjamines-chip">👥 ${names.length} jugadores</span></div><p><b>${type==='Convocatoria'?'Jugadores convocados':'Plantilla convocada'}:</b></p><div class="attendance-list">${rows||'<p class="empty">No hay jugadores registrados.</p>'}</div>`;
+}
+function historyHTML(items,type){
+ if(!items.length)return '<div class="empty">Todavía no hay publicaciones anteriores.</div>';
+ return '<div class="history-list">'+[...items].reverse().map(item=>`<div class="history-item"><strong>${type} · ${esc(dateText(item.date))}</strong><p class="small">Lugar: ${esc(item.place||'Sin indicar')} · ${snapshotNames(item).length} jugadores</p><details><summary>Ver jugadores</summary><ul>${snapshotNames(item).map(n=>'<li>'+esc(n)+'</li>').join('')}</ul></details></div>`).join('')+'</div>';
 }
 function renderAll(){
- renderPlayers();renderRosters();
+ renderPlayers();
  $('trainingPreview').innerHTML=training?recordHTML(training,'Asistencia a entrenamiento'):'<div class="empty">Todavía no hay una asistencia publicada.</div>';
  $('callPreview').innerHTML=call?recordHTML(call,'Convocatoria'):'<div class="empty">Todavía no hay una convocatoria publicada.</div>';
+ $('trainingHistory').innerHTML=historyHTML(trainingHistory,'Asistencia');
+ $('callHistory').innerHTML=historyHTML(callHistory,'Convocatoria');
  $('benTraining').innerHTML=training?benjaminesRecordHTML(training,'Asistencia a entrenamiento','training'):'<div class="empty">No hay ningún entrenamiento publicado.</div>';
  $('benCall').innerHTML=call?benjaminesRecordHTML(call,'Convocatoria','call'):'<div class="empty">No hay ninguna convocatoria publicada.</div>';
 }
 $('playerForm').addEventListener('submit',e=>{e.preventDefault();const name=$('playerName').value.trim();if(!name)return;if(players.some(p=>p.name.toLocaleLowerCase('es')===name.toLocaleLowerCase('es'))){alert('Ese jugador ya está registrado.');return}players.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()),name,position:$('playerPosition').value});save('ec_players',players);$('playerName').value='';renderAll()});
-$('publishTraining').onclick=()=>{if(!$('trainDate').value||!$('trainTime').value||!$('trainPlace').value.trim()){alert('Completa fecha, hora y lugar.');return}training={date:$('trainDate').value,time:$('trainTime').value,place:$('trainPlace').value.trim(),players:selectedIds('trainingRoster')};save('ec_training',training);renderAll();alert('Asistencia publicada en Benjamines.')};
-function makeCall(){if(!$('callDate').value||!$('callTime').value||!$('callPlace').value.trim()){alert('Completa fecha, hora y lugar.');return null}call={date:$('callDate').value,time:$('callTime').value,place:$('callPlace').value.trim(),players:selectedIds('callRoster')};save('ec_call',call);renderAll();return call}
-$('publishCall').onclick=()=>{if(makeCall())alert('Convocatoria publicada en Benjamines.')};
-$('shareWhatsApp').onclick=()=>{const item=makeCall();if(!item)return;const names=playerNames(item.players);const msg=`📣 CONVOCATORIA · ESCUELA CADISTA\n📅 Fecha: ${dateText(item.date)}\n🕒 Hora: ${item.time}\n📍 Lugar: ${item.place}\n\n👥 Jugadores convocados:\n${names.length?names.map(n=>'• '+n).join('\n'):'Sin jugadores seleccionados'}`;window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener')};
+$('publishTraining').onclick=()=>{
+ if(!$('trainDate').value||!$('trainPlace').value.trim()){alert('Completa fecha y lugar.');return}
+ const ids=sorted().map(p=>p.id);
+ training={date:$('trainDate').value,place:$('trainPlace').value.trim(),players:ids,playerNames:playerNames(ids),publishedAt:new Date().toISOString()};
+ trainingHistory.push(training);save('ec_training',training);save('ec_training_history',trainingHistory);renderAll();alert('Asistencia publicada en Benjamines con toda la plantilla.');
+};
+function makeCall(){
+ if(!$('callDate').value||!$('callPlace').value.trim()){alert('Completa fecha y lugar.');return null}
+ const ids=sorted().map(p=>p.id);
+ call={date:$('callDate').value,place:$('callPlace').value.trim(),players:ids,playerNames:playerNames(ids),publishedAt:new Date().toISOString()};
+ callHistory.push(call);save('ec_call',call);save('ec_call_history',callHistory);renderAll();return call
+}
+$('publishCall').onclick=()=>{if(makeCall())alert('Convocatoria publicada en Benjamines con toda la plantilla.')};
+$('shareWhatsApp').onclick=()=>{const item=makeCall();if(!item)return;const names=snapshotNames(item);const msg=`📣 CONVOCATORIA · ESCUELA CADISTA PR\n📅 Fecha: ${dateText(item.date)}\n📍 Lugar: ${item.place}\n\n👥 Jugadores convocados:\n${names.length?names.map(n=>'• '+n).join('\n'):'Sin jugadores registrados'}`;window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener')};
 document.addEventListener('change',e=>{
  const control=e.target;
  if(!control.matches('input[type="radio"][data-reply][data-player]'))return;
