@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#123f82">
 <title>Gestión Escuela Cadista</title>
 <style>
-:root{--blue:#123f82;--deep:#071b35;--yellow:#f4c51d;--bg:#f2f4f7;--ink:#101820;--muted:#667085;--line:#e2e7ef;--white:#fff}
+:root{--blue:#f2c51d;--deep:#262626;--yellow:#f4c51d;--bg:#f2f4f7;--ink:#101820;--muted:#667085;--line:#e2e7ef;--white:#fff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
 header{background:linear-gradient(120deg,#050505 0%,var(--deep) 48%,var(--blue) 100%);color:#fff;padding:18px 16px 0;box-shadow:0 4px 18px #071b3540;border-bottom:4px solid var(--yellow)}
 .brand{display:flex;align-items:center;gap:12px;max-width:980px;margin:auto;padding-bottom:16px}
@@ -100,8 +100,8 @@ footer{text-align:center;color:#8a94a6;font-size:11px;padding:15px}
 
 /* Identidad visual Escuela Cadista PR: azul, amarillo y negro */
 :root{
-  --blue:#123f82;
-  --deep:#071b35;
+  --blue:#f2c51d;
+  --deep:#262626;
   --yellow:#f4c51d;
   --bg:#f3f6fb;
   --ink:#101820;
@@ -116,7 +116,7 @@ body{
 header{
   position:relative;
   overflow:hidden;
-  background:linear-gradient(112deg,#050505 0%,#071b35 42%,#123f82 100%);
+  background:linear-gradient(112deg,#f2c51d 0%,#ffd943 48%,#fff3bd 100%);
   border-bottom:5px solid var(--yellow);
 }
 header:before{
@@ -133,7 +133,7 @@ header:after{
   position:absolute;
   right:0;bottom:5px;
   width:34%;height:4px;
-  background:linear-gradient(90deg,transparent,var(--yellow),transparent);
+  background:linear-gradient(90deg,transparent,#ffffff,transparent);
   opacity:.75;pointer-events:none;
 }
 .brand{position:relative;z-index:1}
@@ -183,29 +183,29 @@ h2:after{
   box-shadow:0 2px 6px rgba(7,27,53,.035);
 }
 .subtab.active{
-  background:linear-gradient(120deg,var(--blue),var(--deep));
+  background:linear-gradient(120deg,#f2c51d,#ffe47a);
   border-color:var(--blue);
   box-shadow:0 3px 9px rgba(18,63,130,.18),inset 0 -3px 0 var(--yellow);
 }
 .primary{
-  background:linear-gradient(120deg,var(--blue),var(--deep));
+  background:linear-gradient(120deg,#f2c51d,#ffe47a);
   box-shadow:inset 0 -3px 0 var(--yellow),0 3px 8px rgba(7,27,53,.12);
 }
 .secondary{
-  background:#edf3fc;color:var(--blue);
-  border:1px solid #d5e1f1;
+  background:#fff8df;color:#262626;
+  border:1px solid #eadca5;
 }
 .pos-title{
   padding:7px 10px;
   border-left:4px solid var(--yellow);
   border-radius:0 8px 8px 0;
-  background:#edf3fc;
+  background:#fff8df;
   color:var(--deep);
 }
 .player,.check,.history-item{
   border-color:#dce4ef;
 }
-.player{border-left:3px solid var(--blue)}
+.player{border-left:3px solid var(--yellow)}
 .player strong{color:var(--deep)}
 .history-item{border-left-color:var(--yellow);box-shadow:0 2px 8px rgba(7,27,53,.035)}
 .published{
@@ -225,26 +225,108 @@ h2:after{
 }
 .benjamines-hero h3,.benjamines-hero p{position:relative;z-index:1}
 .benjamines-details .benjamines-chip{
-  border-color:#d5e1f1!important;
-  background:linear-gradient(110deg,#fff,#f2f6fc)!important;
+  border-color:#eadca5!important;
+  background:linear-gradient(110deg,#fff,#fff9e8)!important;
   color:var(--deep)!important;
 }
 .benjamines-hero + .benjamines-details .benjamines-chip:first-child{
   border-left-color:var(--yellow)!important;
 }
 .benjamines-hero + .benjamines-details .benjamines-chip:nth-child(2){
-  border-left-color:var(--blue)!important;
+  border-left-color:var(--yellow)!important;
 }
 .benjamines-hero + .benjamines-details .benjamines-chip:nth-child(3){
   border-left-color:var(--deep)!important;
 }
 .record-actions .edit-record{
-  background:#edf3fc;color:var(--blue);border:1px solid #d5e1f1;
+  background:#fff8df;color:#262626;border:1px solid #eadca5;
 }
 footer{color:#667085}
 @media(max-width:560px){
   .brand img{border-radius:13px}
   .brand p{font-size:9px;letter-spacing:.8px}
+}
+
+
+/* Paleta exclusiva Escuela Cadista: amarillo y blanco */
+:root{
+  --blue:#f2c51d;
+  --deep:#262626;
+  --yellow:#f2c51d;
+  --bg:#fffdf6;
+  --ink:#222222;
+  --muted:#686868;
+  --line:#eee3bd;
+}
+body{
+  background:linear-gradient(135deg,#fff9e6 0%,#ffffff 58%,#fffdf6 100%);
+  color:#222;
+}
+header{
+  background:linear-gradient(115deg,#f2c51d 0%,#ffdf69 58%,#fff4c9 100%)!important;
+  border-bottom:5px solid #ffffff!important;
+  color:#222!important;
+}
+header h1, header p{color:#222!important;text-shadow:none!important}
+header:before{border-color:rgba(255,255,255,.55)!important}
+header:after{background:linear-gradient(90deg,transparent,#fff,transparent)!important}
+.brand img{
+  border-color:#fff!important;
+  box-shadow:0 0 0 4px rgba(255,255,255,.55),0 5px 16px rgba(0,0,0,.12)!important;
+}
+.brand p{color:#4b3b00!important}
+.tab.active{
+  color:#222!important;
+  border-bottom-color:#fff!important;
+  box-shadow:inset 0 3px 0 #fff!important;
+}
+.subtab.active{
+  color:#262626!important;
+  background:linear-gradient(120deg,#f2c51d,#ffe98e)!important;
+  border-color:#e4bd32!important;
+  box-shadow:0 3px 9px rgba(130,95,0,.12),inset 0 -3px 0 #fff!important;
+}
+.primary{
+  color:#222!important;
+  background:linear-gradient(120deg,#f2c51d,#ffe47a)!important;
+  border:1px solid #e4bd32!important;
+  box-shadow:inset 0 -3px 0 #fff,0 3px 8px rgba(80,60,0,.10)!important;
+}
+.secondary,.record-actions .edit-record{
+  color:#292929!important;background:#fff8df!important;border:1px solid #eadca5!important;
+}
+.card{
+  background:#fff!important;
+  border-color:#eee3bd!important;
+  box-shadow:0 5px 18px rgba(100,75,0,.055)!important;
+}
+.card:before{background:linear-gradient(180deg,#f2c51d,#fff)!important}
+h2:after{background:linear-gradient(90deg,#f2c51d 0 58%,#fff 58% 100%)!important}
+.subtab{background:#fff!important;border-color:#eee3bd!important}
+.pos-title{background:#fff8df!important;border-left-color:#f2c51d!important;color:#292929!important}
+.player{border-left-color:#f2c51d!important}
+.player strong{color:#292929!important}
+.history-item{border-left-color:#f2c51d!important}
+.published{background:linear-gradient(120deg,#fff9e6 0%,#fff 78%)!important}
+.benjamines-hero{
+  background:linear-gradient(118deg,#f2c51d 0%,#ffdf69 58%,#fff4c9 100%)!important;
+  border-color:#fff!important;color:#292929!important;
+}
+.benjamines-hero:after{border-color:rgba(255,255,255,.65)!important}
+.benjamines-hero h3,.benjamines-hero p{color:#292929!important}
+.benjamines-details .benjamines-chip{
+  background:linear-gradient(110deg,#fff,#fff9e8)!important;
+  border-color:#eadca5!important;color:#292929!important;
+}
+.benjamines-hero + .benjamines-details .benjamines-chip{
+  border-left-color:#f2c51d!important;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:#e2b91f!important;
+  box-shadow:0 0 0 3px rgba(242,197,29,.18)!important;
+}
+@media(max-width:560px){
+  header{background:linear-gradient(115deg,#f2c51d,#fff4c9)!important}
 }
 
 </style>
