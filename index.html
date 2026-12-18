@@ -47,6 +47,42 @@ button{font:inherit}
 footer{text-align:center;color:#8a94a6;font-size:11px;padding:15px}
 @media(max-width:560px){.grid{grid-template-columns:1fr 1fr}.brand img{width:56px;height:56px}.tab{flex:1;padding:13px 8px}.roster{grid-template-columns:1fr}.card{padding:14px}}
 .history-item{padding:12px;border:1px solid var(--line,#dbe2ea);border-radius:12px;margin:8px 0}.history-item>summary{cursor:pointer}.history-entry{padding:10px 0;border-top:1px solid #e5e7eb;margin-top:8px}.attendance-row input[type=checkbox]{width:22px;height:22px;accent-color:#e4bd25}.attendance-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 10px;border-bottom:1px solid #e5e7eb}
+
+/* Respuestas Sí/No: controles visuales profesionales */
+.choices{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.choice{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;
+  min-width:72px;min-height:40px;padding:8px 13px;border:1.5px solid #d5dce6;
+  border-radius:11px;background:#f8fafc;color:#475569;font-size:13px;
+  font-weight:800;letter-spacing:.1px;cursor:pointer;transition:background .18s ease,
+  border-color .18s ease,box-shadow .18s ease,transform .12s ease;user-select:none
+}
+.choice input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.choice:has(input[value="si"]:checked){
+  color:#fff;background:#168449;border-color:#168449;
+  box-shadow:0 3px 9px rgba(22,132,73,.24)
+}
+.choice:has(input[value="no"]:checked){
+  color:#fff;background:#d93636;border-color:#d93636;
+  box-shadow:0 3px 9px rgba(217,54,54,.22)
+}
+.choice:focus-within{outline:3px solid rgba(37,99,235,.22);outline-offset:2px}
+.choice:active{transform:scale(.97)}
+.attendance-row.ben-player{padding:11px 12px;border:1px solid #e1e7ef;border-radius:13px;
+  box-shadow:0 2px 7px rgba(15,23,42,.035);transition:border-color .18s ease,box-shadow .18s ease}
+.attendance-row.ben-player:has(.choice input[value="si"]:checked){
+  border-color:#9bd5b4;background:linear-gradient(100deg,#f1fbf5,#fff 75%)
+}
+.attendance-row.ben-player:has(.choice input[value="no"]:checked){
+  border-color:#f0b0b0;background:linear-gradient(100deg,#fff4f4,#fff 75%)
+}
+.benjamines-details .benjamines-chip{box-shadow:0 2px 7px rgba(7,27,53,.07)}
+@media(max-width:420px){
+ .attendance-row.ben-player{align-items:flex-start;flex-direction:column;gap:9px}
+ .choices{width:100%;display:grid;grid-template-columns:1fr 1fr}
+ .choice{width:100%;min-height:42px}
+}
+
 </style>
 </head>
 <body>
